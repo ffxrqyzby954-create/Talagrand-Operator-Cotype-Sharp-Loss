@@ -1,0 +1,261 @@
+\documentclass[10pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=0.02in,includeheadfoot,headheight=12pt,headsep=7pt,footskip=15pt]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[unicode,hidelinks]{hyperref}
+\usepackage{microtype}
+\microtypesetup{protrusion=false}
+\setlength{\footskip}{11pt}
+\raggedbottom
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\de}{\mathrm d}
+\newcommand{\lo}{\underline{\gamma}}
+\newcommand{\hi}{\overline{\gamma}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\author{Zhouding Liu}
+\date{December 27, 2026}
+\hypersetup{pdfauthor={Zhouding Liu}}
+\newcommand{\Rad}{\mathcal R}
+\newcommand{\Gau}{\mathcal G}
+\newcommand{\Un}{\mathcal S}
+\newcommand{\cg}{C_q^g}
+\newcommand{\crad}{C_q^r}
+\newcommand{\Kw}{\operatorname{Kw}}
+\newcommand{\kappap}{\kappa_p}
+\title[Sharp loss in operator cotype]{The sharp dimension loss in Talagrand's operator cotype comparison}
+\subjclass[2020]{Primary 46B09, 60B11. Secondary 46B07, 47B10, 60G15}
+\keywords{Rademacher cotype, Gaussian cotype, summing operator, Kwapie\'n decomposition, Walsh matrix}
+\hypersetup{pdftitle={The sharp dimension loss in Talagrand's operator cotype comparison},
+pdfkeywords={Talagrand 19.1.2, Kwapien 19.1.3, operator cotype, Bednorz Latala Problem 1.3, Wu 2609.19731}}
+\begin{document}
+\begin{abstract}
+Wu disproved Talagrand's operator cotype comparison at $q=2$.
+We determine the optimal loss up to a relative error tending to zero uniformly for $2\le q<\infty$.
+With second moments and a maximum in the denominator, the answer in dimension at most $d$ is
+$(1+o(1))\min\{\sqrt{2\log d},d^{1/(2q)}\}$.
+The same formula holds with a bound on the number of vectors in place of dimension.
+We also treat first moments and the sum of the two comparison constants.
+The worst Kwapie\'n decomposition constant is asymptotic to $\sqrt{2\log d}$.
+\end{abstract}
+\maketitle
+\section{The comparison}
+Let $U:X\to Y$ be a nonzero bounded linear operator between real Banach spaces.
+For a finite family $x=(x_i)$ in $X$, put
+\[
+ \Rad(x)=\left(\E\left\|\sum_i\varepsilon_i x_i\right\|^p\right)^{1/p},\qquad
+ \Gau(x)=\left(\E\left\|\sum_i g_i x_i\right\|^p\right)^{1/p},\qquad
+ \Un(x)=\max_{\eta_i=\pm1}\left\|\sum_i\eta_i x_i\right\|.
+\]
+Here $p=1$ or $2$, the $\varepsilon_i$ are independent symmetric signs, and the $g_i$ are independent
+standard Gaussians. Write $\crad(U),\cg(U),\pi_{q,1}(U)$ for the best constants bounding
+$\|(\|Ux_i\|)_i\|_q$ by the corresponding multiple of $\Rad(x),\Gau(x),\Un(x)$, respectively.
+The last constant is independent of $p$. For $\star$ equal to maximum or addition write
+\[
+ D^\star_{p,q}(d)=\sup_{\dim X\le d}
+ \frac{\crad(U)}{\cg(U)\star\pi_{q,1}(U)} .
+\]
+All target spaces are allowed. We consider also the version with arbitrary domain and the three
+constants tested on families of length at most $d$.
+
+Talagrand \cite[Research Problem 19.1.2]{Tal} asked about a bound independent of dimension.
+Wu \cite{Wu} disproved it for $q=2$, obtaining a lower bound of order $\sqrt{\log d}$
+with a Walsh matrix. His result also answers the decomposition problem of Kwapie\'n
+\cite[Problem 1.3]{BL}. We use Wu's example with a different normalization. Our question is how
+large the ratio can be when both parameters vary. In particular a bound of order $\sqrt{\log d}$
+alone misses a change of behavior at $q$ of order $\log d/\log\log d$.
+
+\begin{theorem}\label{main}
+Put $L=\sqrt{2\log d}$, $h=d^{1/q}$ and $\kappap=(\E|g_1|^p)^{-1/p}$.
+For either constraint and either choice of $\star$, as $d\to\infty$,
+\begin{equation}\label{formula}
+ D^\star_{p,q}(d)=(1+o(1))\,
+ \frac{h}{\max\{\kappap,h/L\}\star\sqrt h},
+\end{equation}
+uniformly in $2\le q<\infty$. This also holds if only the numerator is restricted in the
+length version and one takes the supremum over operators with finite denominator.
+\end{theorem}
+
+For $p=2$ the maximum version gives $\min\{L,\sqrt h\}$ up to relative error $o(1)$.
+For each fixed $q$ all four conventions give the same equivalent $L$.
+We prove the upper bound by clipping Gaussian coefficients and sampling a subset with unequal
+inclusion probabilities. For the matching lower bound the key estimate concerns the ordered
+Euclidean norms of disjoint pieces of the rows of a Gaussian coefficient matrix.
+
+\section{Upper bounds}
+In either version fix an admissible family $x$ with $\Rad(x)=1$. Let $T:\R^m\to X$ have columns $x_i$,
+and let $P$ be the Euclidean projection onto $(\ker T)^\perp$. Its rank is at most $d$.
+The scalar Khintchine inequality gives $\|T\|_{2\to X}\le\sqrt{2}=:K$ by duality, whence
+\begin{equation}\label{energy}
+ \sum_i\|x_i\|^2\le K^2d,\qquad
+ \sup_{f\in B_{X^*}}\left(\sum_i|f(x_i)|^2\right)^{1/2}\le K.
+\end{equation}
+Also $\max_i\|x_i\|\le1$ by conditioning on one sign.
+
+\begin{lemma}\label{clip}
+We have $\Gau(x)\le (1+o(1))L$ uniformly over these families.
+\end{lemma}
+\begin{proof}
+Write $g_i$ as its truncation to $[-L,L]$ plus $z_i$. The truncated part costs at most $L$
+by the contraction principle, conditioning on the magnitudes. For the remainder use $T=TP$ and
+$\E\|Pz\|_2^2\le d\,\E(|g_1|-L)_+^2=O(L^{-3})$. The last estimate follows by integrating
+$u^2\exp(-(L+u)^2/2)$ over $u\ge0$. The $L_p$ cost is at most $K(\E\|Pz\|_2^2)^{1/2}$.
+\end{proof}
+
+\begin{lemma}\label{sample}
+As $q\to\infty$, uniformly in the family and the dimensions,
+\[
+ \left(\sum_i\|Ux_i\|^{2q}\right)^{1/(2q)}
+ \le (1+o(1))\pi_{q,1}(U).
+\]
+\end{lemma}
+\begin{proof}
+Set $a_i=\|Ux_i\|$, $A=(\sum_i a_i^{2q})^{1/2}$ and $M=\max_i a_i$.
+If $A\le q^4 M^q$ the assertion follows from $M\le\|U\|\le\pi_{q,1}(U)$.
+Otherwise take independent selectors $\delta_i$ of means $p_i=a_i^q/(qA)$. Write $I$ for the
+selected indices. Since $\|(p_i)\|_2=1/q$, the mean contribution to
+$\Un(x_I)=\sup_{f\in B_{X^*}}\sum_i\delta_i|f(x_i)|$ is at most $K/q$ by \eqref{energy}.
+With an independent copy $\delta'$ the centered contribution satisfies
+\[
+ \E\sup_f\sum_i(\delta_i-p_i)|f(x_i)|
+ \le \E\sup_f\sum_i\varepsilon_i|\delta_i-\delta'_i|\,|f(x_i)|
+ \le \E\sup_f\sum_i\varepsilon_i f(x_i)\le1.
+\]
+The first step is symmetrization. In the second we condition on the selector differences
+and use the contraction inequality for a supremum without an outer absolute value.
+Indeed, upon averaging one sign the two suprema combine into a supremum over $f,f'$.
+The difference of the two contracted terms is at most $|f(x_i)-f'(x_i)|$, and swapping
+$f,f'$ removes this absolute value. Iterating proves the inequality with constant one.
+
+Now $Z=\sum_i\delta_i a_i^q$ has mean $A/q$ and variance at most $M^q A/q$.
+With probability at least $1-q^{-2}$ we have $Z\ge(1-q^{-1/2})A/q$ by Chebyshev's inequality.
+On this event some selection has $\Un(x_I)\le(1+K/q)/(1-q^{-2})$ by averaging.
+Apply the summing inequality to that selection and take $q$-th roots.
+\end{proof}
+
+Write $a=(\|Ux_i\|)_i$ and $t=\log d$. For $q\ge t^{2/3}$,
+\[
+ \|a\|_q\le\|a\|_2^{2/q}\|a\|_\infty^{1-2/q}
+ \le (1+o(1))h\|U\|,\qquad \cg(U)\ge\kappap\|U\|.
+\]
+Interpolating instead between $2$ and $2q$ gives
+\[
+ \|a\|_q\le\|a\|_2^{1/(q-1)}\|a\|_{2q}^{(q-2)/(q-1)}
+ \le(1+o(1))\sqrt h\,\pi_{q,1}(U)
+\]
+by \eqref{energy} and Lemma~\ref{sample}, since $t/(q(q-1))=o(1)$.
+Together with Lemma~\ref{clip} these give the upper bound in \eqref{formula}.
+For $q<t^{2/3}$ we have $h\ge\exp(t^{1/3})$ and the expression on the right is
+asymptotic to $L$, so Lemma~\ref{clip} suffices.
+
+\section{The Gaussian estimate}
+\begin{lemma}\label{rows}
+Let $r_1,\ldots,r_n\in\R^m$ satisfy $\E\max_j|\langle r_j,g\rangle|^p\le1$.
+For pairwise disjoint sets $I_j\subset\{1,\ldots,m\}$ put $b_j=\|r_j|_{I_j}\|_2$,
+reordering the pairs so that the $b_j$ decrease. Then
+\[
+ b_j\le\kappap,\qquad b_j\le\frac{1+o(1)}{\sqrt{2\log j}}\quad(j\to\infty),
+\]
+with uniform error. Consequently, uniformly in $2\le q<\infty$,
+\begin{equation}\label{lq}
+ \|(b_j)\|_q\le(1+o(1))\max\{\kappap,n^{1/q}/\sqrt{2\log n}\}\qquad(n\to\infty).
+\end{equation}
+\end{lemma}
+\begin{proof}
+All rows have norm at most $\kappap$. Among the first $j$ rows, join $i$ to $k\ne i$
+if $\|r_i|_{I_k}\|_2>\tau=1/\log j$, regarding this as a directed edge.
+Each row has at most $\kappap^2/\tau^2$ outgoing edges by disjointness.
+Every induced subgraph has average undirected degree at most $2\kappap^2/\tau^2$.
+Greedy deletion gives an independent set of size $N\ge j/(1+2\kappap^2/\tau^2)$.
+Any two of its rows have Euclidean distance at least $\sqrt{2}(b_j-\tau)_+$ by restriction to
+the two corresponding sets. The Sudakov--Fernique inequality \cite{Tal} therefore gives
+\[
+ 1\ge \E\max_i\langle r_i,g\rangle
+ \ge (b_j-\tau)_+\,\E\max_{1\le i\le N}g_i .
+\]
+Use $\E\max_{i\le N}g_i\sim\sqrt{2\log N}$ and $\log N\sim\log j$ (taking the indicated
+lower bound for $N$) to obtain the second estimate.
+
+For \eqref{lq} write $u=\log n$. If $q\le u^{2/3}$, the first $\lfloor n\exp(-u^{5/6})\rfloor$
+terms contribute at most $\kappap n^{1/q}\exp(-u^{1/6})$ to the norm. For the remaining indices
+$\log j\sim u$ uniformly. If $q\ge u^{2/3}$, the terms with $\log j\le\sqrt u$ contribute at most
+$(1+o(1))\kappap$. Group the rest by $k<\log j\le k+1$, with $k$ integral.
+Each group has norm at most $(1+o(1))e^{k/q}/\sqrt{2k}$. The logarithm of this expression
+without the error is convex in $k$, so on $[\lfloor\sqrt u\rfloor,u]$ the maximum occurs at an
+endpoint. At the left endpoint it tends to zero. Combining the groups costs at most
+$(u+3)^{1/q}=1+o(1)$ times their largest norm, including the initial group.
+\end{proof}
+
+\section{The Walsh example}
+For a power of two $n\ge2$ take the normalized Walsh matrix $H$, with orthogonal rows and
+entries $\pm n^{-1/2}$. Put $\lambda=\sqrt{2\log n}$. Following Wu \cite{Wu}, use the identity
+$U:X_n\to\ell_\infty^n$ with
+\[
+ \|z\|_{X_n}=\max\{\|z\|_\infty,\lambda^{-1}\|Hz\|_\infty\}.
+\]
+The factor $\sqrt{2}$ in $\lambda$ lets us normalize the sign average to first order.
+For the coordinate vectors $e_i$ we have $\|Ue_i\|_\infty=1$ and
+$\Rad((e_i))=1+o(1)$. Indeed the tail bound
+$\PP(\|H\varepsilon\|_\infty>v)\le 2n\exp(-v^2/2)$ integrated above $\lambda$
+gives $\E(\|H\varepsilon\|_\infty^2-\lambda^2)_+\le4$.
+
+For any family with $\Un(x)\le1$, each $\|Ux_i\|_\infty\le1$ and
+$\sum_i|(Hx_i)_j|\le\lambda$ for every $j$. Since $H^{-1}=H^{\mathsf T}$,
+\[
+ \sum_i\|Ux_i\|_\infty\le n^{-1/2}\sum_{i,j}|(Hx_i)_j|\le\sqrt n\,\lambda,
+ \qquad \pi_{q,1}(U)\le(\sqrt n\,\lambda)^{1/q}.
+\]
+Finally suppose $\Gau(x)\le1$ and form rows $r_j=((x_i)_j)_i$.
+Assign each $i$ to a coordinate $j$ attaining $\|Ux_i\|_\infty$, producing disjoint sets $I_j$.
+By $q\ge2$ we get $\sum_i\|Ux_i\|_\infty^q\le\sum_j\|r_j|_{I_j}\|_2^q$.
+Lemma~\ref{rows} proves
+\[
+ \cg(U)\le(1+o(1))\max\{\kappap,n^{1/q}/\lambda\}.
+\]
+These denominator estimates allow arbitrary lengths. If $q\ge(\log n)^{2/3}$ then
+$\lambda^{1/q}=1+o(1)$, and for smaller $q$ the summing bound is $o(n^{1/q}/\lambda)$.
+This proves the matching lower bound. For arbitrary $d$ use the largest dyadic $n\le d$.
+Then $\lambda/L\to1$. When $q\to\infty$ we have $(n/d)^{1/q}\to1$, and for bounded $q$ the
+factor $n^{1/q}$ cancels. This completes Theorem~\ref{main}.
+
+\section{The Kwapie\'n constant}
+Let $\Kw_p(X)$ be the least $K'$ such that each finite $x$ in $X$ has
+$x_i=v_i+w_i$ with $\max\{\Un(v),\Gau(w)\}\le K'\Rad(x)$.
+The first-moment version is the finite-family question of \cite[Problem 1.3]{BL}.
+\begin{corollary}
+Under a dimension bound $d$, or with only a length bound $d$, the worst decomposition
+constant is $(1+o(1))\sqrt{2\log d}$ for either $p$.
+\end{corollary}
+\begin{proof}
+The upper bound takes $v=0$ in Lemma~\ref{clip}, with $w=x$.
+For the lower bound, as in \cite[Exercise 19.1.4]{Tal}, the triangle inequality gives
+\[
+ \|(\|Ux_i\|)_i\|_2\le\pi_{2,1}(U)\Un(v)+C_2^g(U)\Gau(w).
+\]
+Apply the sum version of Theorem~\ref{main} at $q=2$.
+\end{proof}
+
+\medskip
+\noindent\textit{Research note.} This AI-assisted preprint has not undergone independent peer review.
+\begin{thebibliography}{9}
+\bibitem{BL} W. Bednorz and R. Lata\l a, \emph{On the boundedness of Bernoulli processes},
+Ann. of Math. (2) \textbf{180} (2014), 1167--1203.
+\href{https://doi.org/10.4007/annals.2014.180.3.8}{doi:10.4007/annals.2014.180.3.8}.
+\bibitem{Tal} M. Talagrand, \emph{Upper and Lower Bounds for Stochastic Processes},
+2nd ed., Springer, 2021. \href{https://doi.org/10.1007/978-3-030-82595-9}{doi:10.1007/978-3-030-82595-9}.
+\bibitem{Wu} X. Wu, \emph{A counterexample to Talagrand's operator cotype problem},
+preprint, 2026. \href{https://arxiv.org/abs/2609.19731}{arXiv:2609.19731}.
+\end{thebibliography}
+\end{document}
