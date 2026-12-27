@@ -1,6 +1,6 @@
 # The sharp dimension loss in Talagrand's operator cotype comparison
 
-Zhouding Liu · 27 December 2026 · AI-assisted preprint without independent peer review.
+Zhouding Liu · 27 December 2026 · Preprint without independent peer review.
 
 [Paper](Cotype.pdf) · [Source](Cotype.tex) · [Theorem metadata](result.json) · [Citation](CITATION.cff)
 
